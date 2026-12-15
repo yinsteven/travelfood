@@ -7,7 +7,7 @@
     <title>todos - 代辦事項</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/all.min.css">
-    <link rel="stylesheet" href="css/myall.css">
+    <link rel="stylesheet" href="myallcss.css">
     <style>
         .completed {
             text-decoration: line-through;
@@ -19,153 +19,170 @@
 <body>
     <div id="app">
         <section id="s02"
-        style="background-color: #0b0b18; border-bottom: 1px solid rgba(0, 243, 255, 0.25); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0b0b18;">
-                <div class="container-fluid">
-                    <a class="navbar-brand" href="#"
-                        style="color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);"><i
-                            class="fa-brands fa-docker"></i></a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation"
-                        style="border-color: rgba(0, 243, 255, 0.5);">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#"
-                                    style="color: #00f3ff; text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);"><i
-                                        class="fa-regular fa-house"></i>首頁</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#" style="color: #f8f9fa;"><i class="fa-solid fa-flask"
-                                        style="color: #ff007f;"></i>工作經歷</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false" style="color: #f8f9fa;"><i class="fa-solid fa-microscope"
-                                        style="color: #00f3ff;"></i>
-                                    專長項目
-                                </a>
-                                <ul class="dropdown-menu"
-                                    style="background-color: #121224; border: 1px solid rgba(0, 243, 255, 0.35);">
-                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Action</a></li>
-                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Another action</a>
-                                    </li>
-                                    <li>
-                                        <hr class="dropdown-divider" style="border-color: rgba(0, 243, 255, 0.2);">
-                                    </li>
-                                    <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Something else
-                                            here</a></li>
-                                </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link disabled" aria-disabled="true"
-                                    style="color: #94a3b8 !important;">Disabled</a>
-                            </li>
-                        </ul>
+            style="background-color: #0b0b18; border-bottom: 1px solid rgba(0, 243, 255, 0.25); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0b0b18;">
+                    <div class="container-fluid">
+                        <a class="navbar-brand" href="#"
+                            style="color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);"><i
+                                class="fa-brands fa-docker"></i></a>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation"
+                            style="border-color: rgba(0, 243, 255, 0.5);">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                <li class="nav-item">
+                                    <a class="nav-link active" aria-current="page" href="#"
+                                        style="color: #00f3ff; text-shadow: 0 0 8px rgba(0, 243, 255, 0.4);"><i
+                                            class="fa-regular fa-house"></i>首頁</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#" style="color: #f8f9fa;"><i class="fa-solid fa-flask"
+                                            style="color: #ff007f;"></i>工作經歷</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false" style="color: #f8f9fa;"><i class="fa-solid fa-microscope"
+                                            style="color: #00f3ff;"></i>
+                                        專長項目
+                                    </a>
+                                    <ul class="dropdown-menu"
+                                        style="background-color: #121224; border: 1px solid rgba(0, 243, 255, 0.35);">
+                                        <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Action</a></li>
+                                        <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Another action</a>
+                                        </li>
+                                        <li>
+                                            <hr class="dropdown-divider" style="border-color: rgba(0, 243, 255, 0.2);">
+                                        </li>
+                                        <li><a class="dropdown-item" href="#" style="color: #f8f9fa;">Something else
+                                                here</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link disabled" aria-disabled="true"
+                                        style="color: #94a3b8 !important;">Disabled</a>
+                                </li>
+                            </ul>
+                            <div>
+                                <!-- 尚未登入 -->
+                                <div v-if="!islogin">
+                                    <button class="btn btn-outline-warning" data-bs-toggle="modal"
+                                        data-bs-target="#reigisterModal"
+                                        style="color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);"><i
+                                            class="fa-brands fa-docker"></i>註冊</button>
+                                    <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                        data-bs-target="#loginModal"
+                                        style="color: #ff007f; border-color: #ff007f; box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);"><i
+                                            class="fa-brands fa-docker"></i>登入</button>
+                                </div>
+                                <!-- 已經登入 -->
+                                <div v-if="islogin">
+                                    <span class="text-warning fw-bold me-3">
+                                        歡迎會員: {{ loginUser.username }}
+                                    </span>
+                                    <span class=" badge"
+                                        :class=" loginUser.role === 'admin' ? 'text-bg-danger' : 'text-bg-primary' ">{{loginUser.role
+                                        }}</span>
+                                    <button class="btn btn-danger ms-2">登出</button>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <!-- reigisterModal -->
+        <div class="modal fade" id="reigisterModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
+            data-bs-backdrop="static">
+            <div class="modal-dialog  modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header text-bg-info">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
                         <div>
-                            <button class="btn btn-outline-warning" data-bs-toggle="modal"
-                                data-bs-target="#reigisterModal"
-                                style="color: #00f3ff; border-color: #00f3ff; box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);"><i
-                                    class="fa-brands fa-docker"></i>註冊</button>
-                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#loginModal"
-                                style="color: #ff007f; border-color: #ff007f; box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);"><i
-                                    class="fa-brands fa-docker"></i>登入</button>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </div>
-    </section>
+                            <div class="row">
+                                <div class="col-6">
+                                    <h1>會員守則</h1>
+                                    <p>1.身份矩陣唯一性：每位公民僅限註冊一組終端識別碼，嚴禁非法盜用或轉讓他人身份。</p>
+                                    <p>2. 數據隱私安全協定：請妥善保管你的存取金鑰（密碼）。因個人疏忽導致憑證外洩，本站不承擔任何數據遺失責任。</p>
+                                    <p>3.矩陣言論淨化：嚴禁傳播惡意病毒碼、木馬或散佈攻擊性、侮辱性之超文本訊息，違者將永久斷開連結。</p>
+                                    <p>4.智慧產權聲明：本站所有霓虹視覺特效、程式碼與數位資產皆受版權保護，未經授權禁止鏡像複製。</p>
+                                    <p>5.終端服務變更：本站保有隨時優化系統架構與修訂本協定之權利，更新時將於主控台公告。</p>
 
-    <!-- reigisterModal -->
-    <div class="modal fade" id="reigisterModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true"
-        data-bs-backdrop="static">
-        <div class="modal-dialog  modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header text-bg-info">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員註冊</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div>
-                        <div class="row">
-                            <div class="col-6">
-                                <h1>會員守則</h1>
-                                <p>1.身份矩陣唯一性：每位公民僅限註冊一組終端識別碼，嚴禁非法盜用或轉讓他人身份。</p>
-                                <p>2. 數據隱私安全協定：請妥善保管你的存取金鑰（密碼）。因個人疏忽導致憑證外洩，本站不承擔任何數據遺失責任。</p>
-                                <p>3.矩陣言論淨化：嚴禁傳播惡意病毒碼、木馬或散佈攻擊性、侮辱性之超文本訊息，違者將永久斷開連結。</p>
-                                <p>4.智慧產權聲明：本站所有霓虹視覺特效、程式碼與數位資產皆受版權保護，未經授權禁止鏡像複製。</p>
-                                <p>5.終端服務變更：本站保有隨時優化系統架構與修訂本協定之權利，更新時將於主控台公告。</p>
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox" class="form-check-input" id="switch01">
+                                    </div>
+                                    <div id="switch_msg" class="text-secondary mt-2">
+                                        已閱
+                                    </div>
+                                </div>
 
-                                <div class="form-check form-switch">
-                                    <input type="checkbox" class="form-check-input" id="switch01">
-                                </div>
-                                <div id="switch_msg" class="text-secondary mt-2">
-                                    已閱
-                                </div>
-                            </div>
-
-                            <div class="col-6">
-                                <div class="mb-3">
-                                    <label for="username" class="form-label">帳號</label>
-                                    <input type="text" class="form-control" id="username" placeholder="哈囉你好嗎~">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="re-username" class="form-label">確認帳號</label>
-                                    <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="password" class="form-label">密碼</label>
-                                    <input type="text" class="form-control" id="password">
-                                </div>
-                                <div class="mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="text" class="form-control form-control-lg" id="email">
+                                <div class="col-6">
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">帳號</label>
+                                        <input type="text" class="form-control" id="username" placeholder="哈囉你好嗎~">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="re-username" class="form-label">確認帳號</label>
+                                        <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">密碼</label>
+                                        <input type="text" class="form-control" id="password">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="text" class="form-control form-control-lg" id="email">
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
-                        data-bs-target="#loginModal">已經有帳號，直接登入</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary">確認</button>
+                    <div class="modal-footer">
+                        <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#loginModal">已經有帳號，直接登入</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary">確認</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- loginModal -->
-    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header text-bg-success">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">帳號</label>
-                        <input type="text" class="form-control" id="username" placeholder="請輸入帳號~">
+        <!-- loginModal -->
+        <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header text-bg-success">
+                        <h1 class="modal-title fs-5" id="exampleModalLabel">會員登入</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">密碼</label>
-                        <input type="text" class="form-control" id="password" placeholder="">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">帳號</label>
+                            <input type="text" class="form-control" id="loginUsername" v-model="loginUsername"
+                                placeholder="請輸入帳號~">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">密碼</label>
+                            <input type="text" class="form-control" id="loginPassword" v-model="loginPassword">
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
-                        data-bs-target="#reigisterModal">沒帳號?請註冊</a>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                    <button type="button" class="btn btn-primary" @click="login">登入</button>
+                    <div class="modal-footer">
+                        <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
+                            data-bs-target="#reigisterModal">沒帳號?請註冊</a>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" @click="login">登入</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
         <div class="container">
             <div class="display-4 mt-4 text-center fw-bold">{{ title }}</div>
@@ -227,7 +244,33 @@
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
+
+
+        function setCookie(cname, cvalue, exdays) {
+            const d = new Date();
+            d.setTime(d.getTime() + (exdays * 24 * 60 * 60 * 1000));
+            let expires = "expires=" + d.toUTCString();
+            document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+        }
+
+        function getCookie(cname) {
+            let name = cname + "=";
+            let decodedCookie = decodeURIComponent(document.cookie);
+            let ca = decodedCookie.split(';');
+            for (let i = 0; i < ca.length; i++) {
+                let c = ca[i];
+                while (c.charAt(0) == ' ') {
+                    c = c.substring(1);
+                }
+                if (c.indexOf(name) == 0) {
+                    return c.substring(name.length, c.length);
+                }
+            }
+            return "";
+        }
+
         const App = {
             data() {
                 return {
@@ -255,7 +298,9 @@
                     cacheItem: [],
                     loginUsername: "",
                     loginPassword: "",
-                    apiUrl: "http://192.168.10.200:8080"
+                    apiUrl: "http://127.0.0.1:8080",
+                    islogin: false,
+                    loginUser: {}
                 }
             },
             methods: {
@@ -298,6 +343,7 @@
                     this.cacheItem = [];
                 },
                 login() {
+                    const vm = this
                     //整理傳送的資料
                     const mydata = {
                         username: this.loginUsername,
@@ -308,12 +354,96 @@
                     axios.post(`${this.apiUrl}/member/login`, mydata)
                         .then(function (response) {
                             console.log(response);
+
+                            //取得登入的憑證
+                            const token = response.data.user.auth_token
+
+                            if (!token) {
+                                Swal.fire({
+                                    title: "未取得憑證",
+                                    text: "登入失敗，未取得憑證",
+                                    icon: "error"
+                                });
+                                return
+                            }
+
+                            //儲存到cookie
+                            setCookie("uid01", token, 7);
+
+                            //儲存到localstorage
+                            localStorage.setItem("uid01", token)
+
+                            //更新登入狀態
+                            vm.islogin = true
+
+                            //更新登入的會員資料
+                            vm.loginUser = response.data.user
+
+                            //顯示成功登入訊息 
+                            Swal.fire({
+                                title: "登入成功",
+                                text: "登入成功",
+                                icon: "success"
+                            });
+
+                            //關閉loginmodal
+                            bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide()
+
+                            //清空表單
+                            vm.loginUsername = ""
+                            vm.loginPassword = ""
+
+
                         })
                         .catch(function (error) {
                             console.log(error);
                         })
                         .finally(function () {
                             // always executed
+                        });
+                },
+                checkToken() {
+                    const vm = this
+
+                    //從cookie取得 uid01(auth_token)
+                    const token = getCookie("uid01")
+
+                    if (!token) {
+                        return
+                    }
+
+                    //傳遞至後端API驗證登入狀態
+                    axios.get(`${vm.apiUrl}/member/checktoken`, {
+                        headers: {
+                            "Auth-Token": token,
+                            "Content-Type": "application/json"
+                        }
+                    })
+                        .then(function (response) {
+                            console.log(response);
+
+                            //取得完整會員資料
+                            vm.loginUser = response.data.user
+
+                            //更新登入狀態
+                            vm.islogin = true
+                        })
+
+
+                        .catch(function (error) {
+                            console.log(error);
+                            if (error.response.status === 401) {
+                                vm.islogin = false
+                                vm.loginUser = {}
+
+                                //清除cookie
+                                setCookie("uid01", "", -1)
+
+                                //清除;ocalstorage
+                                localStorage.removeItem("uid01")
+                            }
+                        })
+                        .finally(function () {
                         });
                 }
             },
@@ -336,6 +466,10 @@
                         });
                     }
                 }
+            },
+            //一開始就要先做的事情
+            mounted() {
+                this.checkToken()
             }
         }
 
