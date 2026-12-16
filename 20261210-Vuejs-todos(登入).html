@@ -86,7 +86,7 @@
                                     <span class=" badge"
                                         :class=" loginUser.role === 'admin' ? 'text-bg-danger' : 'text-bg-primary' ">{{loginUser.role
                                         }}</span>
-                                    <button class="btn btn-danger ms-2">登出</button>
+                                    <button class="btn btn-danger ms-2" @click="logout">登出</button>
                                 </div>
 
 
@@ -128,16 +128,26 @@
                                 <div class="col-6">
                                     <div class="mb-3">
                                         <label for="username" class="form-label">帳號</label>
-                                        <input type="text" class="form-control" id="username" placeholder="哈囉你好嗎~">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="re-username" class="form-label">確認帳號</label>
-                                        <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
+                                        <input type="text" class="form-control" id="username" placeholder="請輸入一個大寫英文"
+                                            v-model="registerUsername"
+                                            :class="{'is-valid' : flagUsername, 'is-invalid' : !flagUsername}">
+                                        <div class="valid-feedback">帳號格式正確</div>
+                                        <div class="invalid-feedback">帳號格式錯誤</div>
+
                                     </div>
                                     <div class="mb-3">
                                         <label for="password" class="form-label">密碼</label>
-                                        <input type="text" class="form-control" id="password">
+                                        <input type="text" class="form-control" id="password" placeholder="請輸入一個大寫英文"
+                                            v-model="registerPassword"
+                                            :class="{'is-valid' : flagPassword, 'is-invalid' : !flagPassword}">
+                                        <div class="valid-feedback">密碼格式正確</div>
+                                        <div class="invalid-feedback">密碼格式錯誤</div>
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="re-username" class="form-label">確認密碼</label>
+                                        <input type="text" class="form-control" id="re-username" placeholder="哈囉你好嗎~">
+                                    </div>
+
                                     <div class="mb-3">
                                         <label for="email" class="form-label">Email</label>
                                         <input type="text" class="form-control form-control-lg" id="email">
@@ -150,7 +160,8 @@
                         <a href="#" class="me-auto text-decoration-none" data-bs-toggle="modal"
                             data-bs-target="#loginModal">已經有帳號，直接登入</a>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
-                        <button type="button" class="btn btn-primary">確認</button>
+                        <button type="button" class="btn btn-primary"
+                            :disabled="!(flagUsername && flagPassword)">確認</button>
                     </div>
                 </div>
             </div>
@@ -184,7 +195,8 @@
             </div>
         </div>
 
-        <div class="container">
+        <div class="container" v-if="islogin
+    ">
             <div class="display-4 mt-4 text-center fw-bold">{{ title }}</div>
             <div class="row">
                 <div class="col-12 py-3">
@@ -237,6 +249,14 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="container" v-else>
+            <div class="text-center py-5">
+                <i class="fa-solid fa-lock fa-5x text-secondary"></i>
+                <div class="h2 fw-bold mt-4">請先登入會員</div>
+                <p>登入後即可使用代辦事項管理功能</p>
             </div>
         </div>
     </div>
@@ -300,7 +320,11 @@
                     loginPassword: "",
                     apiUrl: "http://127.0.0.1:8080",
                     islogin: false,
-                    loginUser: {}
+                    loginUser: {},
+                    registerUsername: "",
+                    registerPassword: "",
+                    flagUsername: false,
+                    flagPassword: false
                 }
             },
             methods: {
@@ -444,7 +468,69 @@
                             }
                         })
                         .finally(function () {
-                        });
+                        });  //aleays executed
+                },
+                logout() {
+                    const vm = this
+
+                    Swal.fire({
+                        title: "確認登出?",
+                        showDenyButton: false,
+                        showCancelButton: true,
+                        confirmButtonText: "確認",
+                        denyButtonText: ``,
+                        icon: "question"
+                    }).then((result) => {
+                        /* Read more about isConfirmed, isDenied below */
+                        if (result.isConfirmed) {
+                            //取得登入憑證
+                            const token = getCookie("uid01")
+
+                            //傳至後端API執行登出行為
+                            axios
+                                .post(`${vm.apiUrl}/member/logout`, {}, {   //中間{}，因為要丟三個參數，登出不用丟參數
+                                    headers: {
+                                        "Auth-Token": token,
+                                        "Content-Type": "application/json"
+                                    }
+                                })
+                                .then(function (response) {
+                                    console.log(response);
+                                    //清除cookie
+                                    setCookie("uid01", "", -1)
+
+
+                                    //清除localstorage
+                                    localStorage.removeItem("uid01")
+
+                                    //更新登入狀態
+                                    vm.islogin = false
+                                    vm.loginUser = {}
+
+                                    Swal.fire({
+                                        title: "登出成功",
+                                        text: "登出成功",
+                                        icon: "登出成功"
+                                    });
+                                })
+                                .catch(function (error) {
+                                    console.log(error);
+                                })
+                                .finally(function () {
+                                    // always executed
+                                });
+
+
+
+
+
+
+                        }
+                        else if (result.isDenied) {
+                            Swal.fire("Changes are not saved", "", "info");
+                            return
+                        }
+                    });
                 }
             },
             computed: {
@@ -470,6 +556,16 @@
             //一開始就要先做的事情
             mounted() {
                 this.checkToken()
+            },
+            watch: {
+                registerUsername(newValue) {
+                    const rule = /^[A-Za-z0-9]+$/
+                    this.flagUsername = rule.test(newValue)
+                },
+                registerPassword(newValue) {
+                    const rule = /^[A-Za-z0-9]+$/
+                    this.flagPassword = rule.test(newValue)
+                }
             }
         }
 
